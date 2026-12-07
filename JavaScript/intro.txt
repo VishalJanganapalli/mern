@@ -1,0 +1,171 @@
+JAVASCRIPT NOTES : 
+
+JavaScript was created by Brendan Eich in 1995.
+
+=============================================
+1. What is JavaScript (JS)?
+
+JavaScript is a high-level and widely used programming language used to make websites interactive and dynamic.
+
+It allows websites to:
+- Respond to user actions (clicks, typing, scrolling)
+- Update content without refreshing the page
+- Show animations and effects
+- Validate forms
+===============================================
+
+
+=================================================================
+2. Difference Between Programming Language and Scripting Language
+
+Programming Language:
+
+A programming language is used to write instructions that tell a computer what to do. 
+It can be used to develop software, applications, websites and systems.
+
+Characteristics:
+- Used for building full applications
+- Generally faster after compilation
+
+Examples:
+- C
+- C++
+- Java
+- JavaScript
+
+
+Scripting Language:
+
+A scripting language is generally used to automate tasks or control an existing application or environment.
+
+Examples:
+- JavaScript
+- Python
+
+
+Remember: A scripting language is also a programming language. The terms are not mutually exclusive.
+=================================================================
+
+
+=================================================================
+
+Compiled vs Interpreted Languages : 
+
+Compiled approach:
+- A compiler translates the source code into machine code or another executable form before the program runs.
+- Example: C is commonly taught as a compiled language.
+
+Interpreted approach:
+- An interpreter executes code line-by-line through a runtime environment without compiling the entire code. 
+- Python and JavaScript are commonly introduced as interpreted languages.
+
+What about JavaScript?
+JavaScript is commonly called an interpreted language because we can write JavaScript 
+and run it directly in the browser without manually compiling it first.
+
+=================================================================
+
+
+=================================================================
+
+3. Is JavaScript a Programming Language or a Scripting Language?
+
+JavaScript is both a programming language and a scripting language.
+
+Why JavaScript was called a scripting language (Earlier View):
+- Used inside web browsers
+- Made web pages interactive
+- Validated forms
+- Changed HTML/CSS dynamically
+- Executed inside the browser
+
+Why JavaScript is now considered a programming language (Modern View):
+- Can build full backend servers (Node.js)
+- Can create mobile applications
+- Can develop desktop applications
+- Can build full-stack applications
+
+Conclusion:
+Earlier, JavaScript was mainly used for scripting inside web browsers.
+Today, JavaScript is used for frontend, backend, mobile app development and desktop app development.
+Therefore, JavaScript is both a programming language and a scripting language.
+=================================================================
+
+
+===============================================
+4. Client-Side vs Server-Side JavaScript
+
+JavaScript can run in two places:
+
+Client-Side JavaScript:
+- Runs in the browser
+- Code executes on the user's computer
+
+Used for:
+- Button click events
+- Form validation
+- DOM manipulation
+- Animations
+- Updating content without reloading the page
+
+
+Server-Side JavaScript:
+- Runs on the server
+- Processes data before sending it to the browser
+- Commonly used with Node.js
+
+Used for:
+- Connecting to databases
+- Authentication
+- Creating APIs
+- Sending data to the frontend
+===============================================
+
+
+===========================================
+5. How JavaScript Runs in the Browser?
+
+- The user opens a website.
+- The browser loads the HTML page.
+- The browser encounters the JavaScript file or <script> tag.
+- The browser's JavaScript engine processes and executes the JavaScript code.
+- JavaScript can interact with the webpage and respond to user actions.
+
+Different browsers use different engines:
+
+- V8 (used in Google Chrome)
+- SpiderMonkey (used in Mozilla Firefox)
+- JavaScriptCore - Apple Safari
+===========================================
+
+
+============================================
+Connecting HTML to JS : 
+Inline JavaScript – Writing JavaScript directly inside an HTML element's event attribute.
+Internal JavaScript – Writing JavaScript inside the <script> tag in the HTML file.
+External JavaScript – Writing JavaScript in a separate .js file and connecting it using the src attribute.
+
+Installation of NodeJS :  Visit https://nodejs.org/. and download LTS version
+
+JavaScript normally runs in the browser for frontend functionality.
+Node.js allows JavaScript to run outside the browser.
+It is commonly used for backend development.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Comments
+Console

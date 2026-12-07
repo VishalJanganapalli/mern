@@ -1,0 +1,91 @@
+.box1{
+    background-color: rgb(223, 214, 214);
+}
+
+.box2{
+    background-color: aqua;
+}
+
+.box3{
+    background-color: gold;
+}
+
+/* Group selectors : */
+/* .box1, .box2, .box3{
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    box-shadow: grey 2px 2px 10px;
+} */
+
+/* Common selector */
+.box{
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    box-shadow: grey 2px 2px 10px;
+}
+
+/* Child selctor */
+/* .box1 > h1{
+   color: orange;
+} */
+
+/* decendant selector */
+/* .box2 h1{
+    color: red;
+} */
+
+
+
+/* .head1~p{
+    color: red;
+} */
+
+/* *{} */
+
+
+
+
+
+
+
+/* li:first-child{
+    color: red;
+    font-size: 20px;
+}
+
+
+li:last-child{
+    color: red;
+    font-size: 20px;
+} */
+
+
+/* li:nth-child(odd){
+    color: red;
+    font-size: 20px;
+} */
+
+
+a:visited{
+    color: rgb(21, 128, 0);
+}
+
+
+
+
+.para::first-letter{
+    font-size: 20px;
+    color: yellow;
+}
+
+.para::first-line{
+    color: maroon;
+}
+
+
+.para::selection{
+    background-color: greenyellow;
+    color: violet;
+}

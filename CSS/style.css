@@ -1,0 +1,153 @@
+.head3 {
+    color: red;
+}
+
+
+.head4 {
+    color: yellow !important;
+}
+
+
+.para {
+    color: blue;
+}
+
+#para {
+    color: blue;
+}
+
+p {
+    color: blue;
+}
+
+
+
+
+/* class - second */
+.h1 {
+    color: aqua;
+}
+
+/* id - first */
+#h1 {
+    color: brown;
+}
+
+/* tag - last */
+h1 {
+    color: purple;
+
+}
+
+
+
+
+/* CSS BOX MODEL and BASIC CSS PROPERTIES */
+/* background color, width, height, color, font-size, font-style, font-family, text-align, text-decoration, list-style, text-transform */
+
+
+/* BOX-MODEL : Its a layout which wraps around every HTML element */
+/* its consits of Margin, Border, Padding, Content - fixed order */
+/* Box sizing - it is used to include the padding, border inside the size of the elemnt size */
+
+.box {
+    width: 200px;
+    height: 200px;
+
+    /* one value - two values - four values - three values */
+    /* margin: 20px 30px 40px; */
+
+    border: 2px solid red;
+
+    /* one value - two values - four values - three values */
+    /* padding: 20px 10px 30px 40px; */
+
+    padding: 20px;
+
+    box-sizing: border-box;
+}
+
+
+
+/* Display Properties */
+/* display-flex, flex direction, justify content, align items, gap */
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+nav {
+    display: flex;
+
+    /* horixontal alignment */
+    /* justify-content: center;
+    gap: 20px; */
+
+    /* vertical alignment */
+    /* align-items: center; */
+
+    height: 90vh;
+
+    flex-direction: column;
+
+    /* Vertical alignment */
+    justify-content: center;
+
+    /* horixontal alignment */
+    align-items: center;
+
+    /* row-gap: 20px;
+    column-gap: 30px; */
+
+    /* gap: 20px; */
+}
+
+/* side bar */
+/* cards */
+/* responsive */
+
+
+
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 90vh;
+}
+
+
+
+.first {
+    font-family: "Playwrite AU SA Guides", cursive;
+}
+
+.second {
+    font-family: "Agrave Pro", cursive;
+}
+
+.third {
+    font-family: "Oswald", sans-serif;
+}
+
+.fourth {
+    font-family: "Playfair Display", serif;
+}
+
+
+.head1 {
+    font-family: "Playwrite AU SA Guides", cursive;
+}
+
+
+.box2 {
+    width: 200px;
+    height: 200px;
+    /* box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px; */
+
+    /* color, right(-left) bottom(-top) spread */
+    /* border: 1px solid grey; */
+    border-radius: 10px;
+    /* box-shadow: red 5px 0px 0px,red 0px 5px 0px,red -5px 0px 0px,red 0px -5px 0px , green 10px 0px 0px ; */
+    box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
+}

@@ -1,0 +1,112 @@
+.parent {
+    width: 300px;
+    height: 300px;
+    border: 2px solid red;
+    position: relative;
+    top: 30px;
+    left: 30px;
+}
+
+.child {
+    width: 100px;
+    height: 100px;
+    border: 2px solid green;
+
+
+    /* It moves from its current position and it moves with its parents refference */
+    position: relative;
+    top: 20px;
+    left: 40px;
+}
+
+ 
+.parent2 {
+    width: 300px;
+    height: 300px;
+    border: 2px solid red;
+    position: relative;
+    top: 20px;
+}
+
+.child2 {
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgb(0, 225, 255);
+
+    /* if there is any nearest parent it moves from there or it considers the body as its parent */
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+
+
+.one, .two, .three{
+    width: 100px;
+    height: 100px;
+}
+
+.one{
+    background-color: red;
+    position: relative;
+    z-index: 100000000;
+}
+.two{
+    background-color: rgb(17, 0, 255);
+    position: relative;
+    bottom: 50px;
+    z-index: 1;
+}
+.three{
+    background-color: rgb(255, 0, 242);
+     position: relative;
+    bottom: 100px;
+    z-index: 100000000000000000;
+}
+
+/* From Uiverse.io by Navarog21 */ 
+button {
+  width: 10em;
+  position: relative;
+  height: 3.5em;
+  border: 3px ridge #149CEA;
+  outline: none;
+  background-color: transparent;
+  color: white;
+  transition: 1s;
+  border-radius: 0.3em;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 3%;
+  width: 95%;
+  height: 40%;
+  background-color: #212121;
+  transition: 0.5s;
+  transform-origin: center;
+}
+
+button::before {
+  content: "";
+  transform-origin: center;
+  position: absolute;
+  top: 80%;
+  left: 3%;
+  width: 95%;
+  height: 40%;
+  background-color: #212121;
+  transition: 0.5s;
+}
+
+button:hover::before, button:hover::after {
+  transform: scale(0)
+}
+
+button:hover {
+  box-shadow: inset 0px 0px 25px #1479EA;
+}
