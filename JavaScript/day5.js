@@ -119,21 +119,3 @@ first(second, thrid)
 // CALLBACK HELL
 // ASYNCHRONOUS OPERATIONS : promises, async await, try catch
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
