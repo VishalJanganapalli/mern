@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter Name">
+        <p id="nameError"></p>
+
+        <input type="email" id="email" placeholder="Enter Email">
+        <p id="emailError"></p>
+
+        <input type="password" id="password" placeholder="Enter Password">
+        <p id="passwordError"></p>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+
+// let form = document.getElementById("myForm")
+// form.addEventListener("submit", ()=>{
+
+// })
+
+        document.getElementById("myForm").addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault()
+
+                let name = document.getElementById("name").value.trim();
+                let email = document.getElementById("email").value.trim();
+                let password = document.getElementById("password").value;
+
+                let isValid = true;
+
+                document.getElementById("nameError").innerText = "";
+                document.getElementById("emailError").innerText = "";
+                document.getElementById("passwordError").innerText = "";
+
+                if (name === "") {
+                    document.getElementById("nameError").innerText =
+                        "Name is required";
+                    isValid = false;
+                }
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    document.getElementById("emailError").innerText =
+                        "Enter a valid email";
+                    isValid = false;
+                }
+
+                if (password.length < 6) {
+                    document.getElementById("passwordError").innerText =
+                        "Password must contain at least 6 characters";
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    alert("Registration successful!");
+                    document.getElementById("myForm").reset()
+                }
+            }
+        );
+    </script>
+
+</body>
+
+</html>
+
+
+<!-- Normally, submitting a form reloads the page or navigates to another page. -->
+<!-- event.preventDefault() stops that default behavior so we can validate the form using JavaScript first.  -->
+
+<!-- What is client-side validation? -->
+<!-- Client-side validation checks user input in the browser before sending data to the server. -->
