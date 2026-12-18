@@ -130,6 +130,15 @@ function checking(){
 // setTimeout() executes a function once after a specified delay.
 
 // clearTimeout and clearInterval
-
-
 // page1(setInterval - timer), page2
+
+
+
+
+
+
+// Array methods
+// Es6 concepts
+// conditional statements - turnury opertaor (operator)
+// functions - (arrow function)
+
