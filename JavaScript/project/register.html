@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin: 2px 0 8px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+
+        .invalid {
+            border: 1px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Register</h2>
+
+        <form id="registerForm" novalidate>
+
+            <input type="text" id="name" placeholder="Name">
+            <p id="nameError" class="error"></p>
+
+            <input type="email" id="email" placeholder="Email">
+            <p id="emailError" class="error"></p>
+
+            <input type="password" id="password" placeholder="Password">
+            <p id="passwordError" class="error"></p>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <p id="confirmPasswordError" class="error"></p>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

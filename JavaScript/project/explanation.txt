@@ -1,0 +1,83 @@
+
+PRODUCT CRUD AND CART APPLICATION
+=================================
+
+1. REGISTER PAGE
+----------------
+- User enters name, email and password.
+- Data is stored in Local Storage.
+- Before registering, the application checks
+  whether the email already exists.
+- After successful registration, user goes
+  to the login page.
+
+2. LOGIN PAGE
+-------------
+- User enters email and password.
+- JavaScript checks the registered users.
+- If details match, currentUser is stored
+  in Local Storage.
+- User is redirected to products.html.
+
+3. PRODUCTS PAGE
+----------------
+- User can add new products.
+- Products are stored in Local Storage.
+- All products are displayed on the page.
+- User can edit existing products.
+- User can delete products.
+- User can add products to the cart.
+
+CRUD OPERATIONS:
+
+C - Create: Add a new product.
+R - Read: Display all products.
+U - Update: Edit product details.
+D - Delete: Remove a product.
+
+4. CART PAGE
+------------
+- Displays products added to the cart.
+- User can increase quantity.
+- User can decrease quantity.
+- User can remove products.
+- Total amount is calculated automatically.
+- Cart data is stored in Local Storage.
+
+5. LOCAL STORAGE
+----------------
+The application uses the following keys:
+
+users        - Stores registered users.
+products     - Stores all products.
+currentUser  - Stores logged-in user email.
+cart         - Stores cart products.
+
+6. LOGOUT
+---------
+- Removes currentUser from Local Storage.
+- Redirects user to login page.
+
+7. APPLICATION FLOW
+-------------------
+
+Register
+   |
+   v
+Login
+   |
+   v
+Products Page
+   |
+   |---- Add Product
+   |---- Edit Product
+   |---- Delete Product
+   |---- Add to Cart
+                |
+                v
+             Cart Page
+                |
+                |---- Increase Quantity
+                |---- Decrease Quantity
+                |---- Remove Product
+                |---- Calculate Total

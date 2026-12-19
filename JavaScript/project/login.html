@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin: 2px 0 8px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+
+        .invalid {
+            border: 1px solid red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form id="loginForm" novalidate>
+
+        <input type="email" id="email" placeholder="Email">
+        <p id="emailError" class="error"></p>
+
+        <input type="password" id="password" placeholder="Password">
+        <p id="passwordError" class="error"></p>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <p>Don't have an account?
+        <a href="register.html">Register</a>
+    </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

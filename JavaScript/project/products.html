@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        .product {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            color: white;
+            background: blue;
+        }
+        .delete {
+            background: red;
+        }
+        .edit {
+            background: orange;
+        }
+        .cart {
+            background: green;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Product Management</h2>
+
+<a href="cart.html">Go to Cart</a>
+<button onclick="logout()">Logout</button>
+
+<hr>
+
+<h3>Add / Update Product</h3>
+
+<form id="productForm">
+    <input type="text" id="productName" placeholder="Product Name" required>
+
+    <input type="number" id="productPrice" placeholder="Price" min="0.01" step="0.01" required>
+
+    <input type="text" id="productDescription" placeholder="Description" required>
+
+    <button type="submit" id="saveBtn">Add Product</button>
+</form>
+
+<hr>
+
+<h3>All Products</h3>
+
+<div id="productList"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
