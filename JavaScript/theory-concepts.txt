@@ -1,0 +1,122 @@
+1. MEMOIZATION : 
+Memoization is an optimization technique in JavaScript where we store the result of an expensive function call 
+and reuse it when the same inputs occur again.
+Instead of executing the same calculation repeatedly, JavaScript returns the previously stored result.
+
+Use cases : 
+Improving application performance.
+Avoiding repeated API or expensive calculations.
+Optimizing recursive functions.
+Caching data based on function arguments.
+Improving React application performance with useMemo.
+
+Example Code : 
+function memoize(fn) {
+    const cache = {};
+
+    return function (...args) {
+        const key = JSON.stringify(args);
+
+        if (key in cache) {
+            console.log("Fetching from cache");
+            return cache[key];
+        }
+
+        console.log("Calculating result");
+
+        const result = fn(...args);
+        cache[key] = result;
+
+        return result;
+    };
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+const memoizedMultiply = memoize(multiply);
+
+console.log(memoizedMultiply(5, 10));
+// Calculating result
+// 50
+
+console.log(memoizedMultiply(5, 10));
+// Fetching from cache
+// 50
+
+console.log(memoizedMultiply(2, 10));
+// Calculating result
+// 20
+
+======================================================
+
+2. CURRYING
+Currying is a JavaScript technique where a function that accepts multiple arguments is transformed into a sequence of functions, 
+with each function accepting one argument at a time.
+
+Instead of this : sum(10, 20, 30);
+We write : sum(10)(20)(30);
+
+Normal code : 
+
+function add(a, b, c) {
+    return a + b + c;
+}
+console.log(add(10, 20, 30));
+// 60
+
+Curried Code : 
+
+function add(a) {
+    return function (b) {
+        return function (c) {
+            return a + b + c;
+        };
+    };
+}
+
+console.log(add(10)(20)(30));
+// 60
+
+====================================================================
+
+3. CLOSURE:
+A closure is created when an inner function remembers and accesses variables from its outer function's scope, 
+even after the outer function has finished executing.
+
+In simple words:
+A closure allows a function to remember its lexical environment.
+
+Use cases
+Data privacy.
+Creating private variables.
+Maintaining state between function calls.
+Function factories.
+Event handlers.
+Implementing counters.
+Debouncing and throttling.
+
+
+function outerFunction() {
+
+    let count = 0;
+
+    function innerFunction() {
+        count++;
+        console.log(count);
+    }
+
+    return innerFunction;
+}
+
+const counter = outerFunction();
+
+counter(); // 1
+counter(); // 2
+counter(); // 3
+counter(); // 4
+
+
+4. EVENT BUBBLING
+5. EVENT CAPTURING

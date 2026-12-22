@@ -4,6 +4,7 @@
 // 1. GET DATA FROM LOCAL STORAGE
 // =====================================
 let users = JSON.parse(localStorage.getItem("users")) || [];
+
 const defaultProducts = [
     { id: 1, name: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops", price: 109.95, description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday", image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" },
     { id: 2, name: "Mens Casual Premium Slim Fit T-Shirts", price: 22.3, description: "Slim-fitting style, contrast raglan long sleeve, three-button henley placket, lightweight soft fabric for breathable and comfortable wearing.", image: "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png" },
@@ -40,7 +41,7 @@ let cart = JSON.parse(localStorage.getItem("cart")) || [];
 // =====================================
 const registerForm = document.getElementById("registerForm");
 if (registerForm) {
-    registerForm.addEventListener("submit", function(e) {
+    registerForm.addEventListener("submit", function (e) {
         e.preventDefault();
         let name = document.getElementById("name").value.trim();
         let email = document.getElementById("email").value.trim();
@@ -127,7 +128,7 @@ if (registerForm) {
                 "Registration successful!";
             document.getElementById("message").className = "success";
             registerForm.reset();
-            setTimeout(function() {
+            setTimeout(function () {
                 window.location.href = "login.html";
             }, 1000);
         }
@@ -140,7 +141,7 @@ if (registerForm) {
 // =====================================
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
-    loginForm.addEventListener("submit", function(e) {
+    loginForm.addEventListener("submit", function (e) {
         e.preventDefault();
         let email = document.getElementById("email").value.trim();
         let password = document.getElementById("password").value;
@@ -180,7 +181,7 @@ if (loginForm) {
                 document.getElementById("message").textContent =
                     "Login successful!";
                 document.getElementById("message").className = "success";
-                setTimeout(function() {
+                setTimeout(function () {
                     window.location.href = "products.html";
                 }, 500);
             }
@@ -222,7 +223,7 @@ if (productForm) {
     checkLogin();
     displayProducts();
     // ADD OR UPDATE PRODUCT
-    productForm.addEventListener("submit", function(e) {
+    productForm.addEventListener("submit", function (e) {
         e.preventDefault();
         let name = document.getElementById("productName").value.trim();
         let price = Number(document.getElementById("productPrice").value);
@@ -274,53 +275,31 @@ if (productForm) {
 function displayProducts() {
     let productList = document.getElementById("productList");
     if (!productList) return;
+
     productList.innerHTML = "";
+
     products.forEach(product => {
         let div = document.createElement("div");
         div.className = "product";
-        if (product.image) {
-            let image = document.createElement("img");
-            image.src = product.image;
-            image.alt = product.name || product.title;
-            image.style.cssText =
-                "width:150px;height:150px;object-fit:contain;display:block;margin-bottom:10px;";
-            div.appendChild(image);
-        }
-        let heading = document.createElement("h3");
-        heading.textContent = product.name || product.title;
-        let price = document.createElement("p");
-        price.textContent = "Price: ₹" + product.price;
-        let description = document.createElement("p");
-        description.textContent = product.description;
-        // EDIT BUTTON
-        let editBtn = document.createElement("button");
-        editBtn.textContent = "Edit";
-        editBtn.className = "edit";
-        editBtn.onclick = function() {
-            editProduct(product.id);
-        };
-        // DELETE BUTTON
-        let deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.className = "delete";
-        deleteBtn.onclick = function() {
-            deleteProduct(product.id);
-        };
-        // ADD TO CART BUTTON
-        let cartBtn = document.createElement("button");
-        cartBtn.textContent = "Add to Cart";
-        cartBtn.className = "cart";
-        cartBtn.onclick = function() {
-            addToCart(product.id);
-        };
-        div.append(
-            heading,
-            price,
-            description,
-            editBtn,
-            deleteBtn,
-            cartBtn
-        );
+
+        div.innerHTML = `
+            ${product.image ? `
+                <img 
+                    src="${product.image}" 
+                    alt="${product.name || product.title}"
+                    style="width:150px;height:150px;object-fit:contain;display:block;margin-bottom:10px;"
+                >
+            ` : ""}
+
+            <h3>${product.name || product.title}</h3>
+            <p>Price: ₹${product.price}</p>
+            <p>${product.description}</p>
+
+            <button class="edit" onclick="editProduct(${product.id})">Edit</button>
+            <button class="delete" onclick="deleteProduct(${product.id})">Delete </button>
+            <button class="cart" onclick="addToCart(${product.id})">Add to Cart</button>
+        `;
+
         productList.appendChild(div);
     });
 }
@@ -356,6 +335,9 @@ function deleteProduct(id) {
     }
 }
 
+// prompt()  - to collect data from user
+// alert() - to show a message
+// confirm() - for the confiramtion 
 
 
 // 10. ADD TO CART
@@ -363,9 +345,11 @@ function deleteProduct(id) {
 function addToCart(id) {
     let product = products.find(product => product.id === id);
     if (!product) return;
+    
     let existingItem = cart.find(item => item.id === id);
     if (existingItem) {
         existingItem.quantity++;
+        // existingItem.quantity = existingItem.quantity + 1;
     }
     else {
         cart.push({
@@ -386,57 +370,52 @@ function addToCart(id) {
 function displayCart() {
     let cartItems = document.getElementById("cartItems");
     if (!cartItems) return;
+
     cartItems.innerHTML = "";
+
     let total = 0;
+
     cart.forEach(item => {
         let div = document.createElement("div");
         div.className = "item";
-        let heading = document.createElement("h3");
-        heading.textContent = item.name;
-        let price = document.createElement("p");
-        price.textContent = "Price: ₹" + item.price;
-        let quantity = document.createElement("p");
-        quantity.textContent = "Quantity: " + item.quantity;
-        let subtotal = document.createElement("p");
-        subtotal.textContent =
-            "Subtotal: ₹" + (item.price * item.quantity);
-        // DECREASE BUTTON
-        let decreaseBtn = document.createElement("button");
-        decreaseBtn.textContent = "-";
-        decreaseBtn.onclick = function() {
-            changeQuantity(item.id, -1);
-        };
-        // INCREASE BUTTON
-        let increaseBtn = document.createElement("button");
-        increaseBtn.textContent = "+";
-        increaseBtn.onclick = function() {
-            changeQuantity(item.id, 1);
-        };
-        // REMOVE BUTTON
-        let removeBtn = document.createElement("button");
-        removeBtn.textContent = "Remove";
-        removeBtn.className = "remove";
-        removeBtn.onclick = function() {
-            removeFromCart(item.id);
-        };
-        div.append(
-            heading,
-            price,
-            quantity,
-            subtotal,
-            decreaseBtn,
-            increaseBtn,
-            removeBtn
-        );
+
+        div.innerHTML = `
+            <h3>${item.name}</h3>
+
+            <p>Price: ₹${item.price}</p>
+
+            <p>Quantity: ${item.quantity}</p>
+
+            <p>Subtotal: ₹${item.price * item.quantity}</p>
+
+            <button onclick="changeQuantity(${item.id}, -1)">
+                -
+            </button>
+
+            <button onclick="changeQuantity(${item.id}, 1)">
+                +
+            </button>
+
+            <button class="remove" onclick="removeFromCart(${item.id})">
+                Remove
+            </button>
+        `;
+
         cartItems.appendChild(div);
+
         total += item.price * item.quantity;
     });
+
     // DISPLAY TOTAL
-    document.getElementById("total").textContent =
-        "Total Amount: ₹" + total;
+    document.getElementById("total").innerHTML = `
+        Total Amount: ₹${total}
+    `;
+
     // EMPTY CART MESSAGE
     if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+        cartItems.innerHTML = `
+            <p>Your cart is empty!</p>
+        `;
     }
 }
 
@@ -444,10 +423,10 @@ function displayCart() {
 
 // 12. CHANGE CART QUANTITY
 // =====================================
-function changeQuantity(id, amount) {
+function changeQuantity(id, value) {
     let item = cart.find(item => item.id === id);
     if (item) {
-        item.quantity += amount;
+        item.quantity += value;
         if (item.quantity <= 0) {
             cart = cart.filter(item => item.id !== id);
         }
@@ -474,3 +453,17 @@ if (document.getElementById("cartItems")) {
     checkLogin();
     displayCart();
 }
+
+
+
+
+// delete - 2 ways
+// splice method products.splice(id,1)
+// using filter - 
+
+// 1,2,3,4,5,6,7,8,9 - id
+// 4 - delete id
+
+// return ids !== delet ID
+
+
