@@ -1,4 +1,7 @@
 import './App.css';
+import Footer from './components/Footer';
+// import { Footer, Navbar } from './components/Navbar';
+import NavbarComponent from './components/Navbar';
 
 function App() {
 
@@ -94,20 +97,26 @@ function App() {
     //   <h2>{isMarried ? "YES MARRIED" : "NOT MARRIED"}</h2>
     // </div>
 
+    // <div>
+    //   {users.map((user, index) => {
+    //     return <div key={user.id}>
+    //       <h3>Name : {user.name}</h3>
+    //       <p>Email : {user.email}</p>
+    //       <p>Age : {user.age} - City : {user.city}</p>
+    //     </div>
+    //   })}
+
+    //   <button onClick={buttonClick()}>FUNCTION</button>
+    //   <button onClick={buttonClick2()}>FUNCTION2</button>
+    //   <button onClick={() => buttonClick()}>FUNCTION</button>
+    //   <button onClick={() => buttonClick2()}>FUNCTION2</button> 
+    //  </div> 
+
     <div>
-      {/* {users.map((user, index) => {
-        return <div key={user.id}>
-          <h3>Name : {user.name}</h3>
-          <p>Email : {user.email}</p>
-          <p>Age : {user.age} - City : {user.city}</p>
-        </div>
-      })} */}
-
-      {/* <button onClick={buttonClick()}>FUNCTION</button>
-      <button onClick={buttonClick2()}>FUNCTION2</button> */}
-
-      <button onClick={() => buttonClick()}>FUNCTION</button>
-      <button onClick={() => buttonClick2()}>FUNCTION2</button>
+        <NavbarComponent/>
+        <Footer/>
+        {/* <Navbar/>
+        <Footer/> */}
     </div>
   );
 }
