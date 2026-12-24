@@ -366,7 +366,7 @@ function App() {
     <>
       {students.map((student) => (
         <StudentCard
-          key={student.id}
+          key={student._id}
           name={student.name}
           age={student.age}
           course={student.course}
