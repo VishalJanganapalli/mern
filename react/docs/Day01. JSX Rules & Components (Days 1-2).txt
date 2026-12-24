@@ -87,7 +87,7 @@ App
 └── Footer
 
 ------------------------------------------------
-Creating a Functional Component
+Creating a Functional Component 
 ------------------------------------------------
 
 Header.js
